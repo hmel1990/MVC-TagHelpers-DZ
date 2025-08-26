@@ -1,0 +1,26 @@
+﻿@model MVC_TagHelpers_DZ.Models.ProductModel
+
+@{
+    ViewData["Title"] = "Детали продукта";
+}
+
+<head>
+    <link rel="stylesheet" asp-href-include="~/css/site.css" />
+    <script asp-src-include="~/js/site.js"></script>
+</head>
+
+<h2>@Model.Name</h2>
+
+<div>
+    <p><strong>Цена:</strong> @Model.Price ₽</p>
+    <p><strong>Категория:</strong> @Model.Category</p>
+    <p><strong>Описание:</strong></p>
+    <p>@Model.Description</p>
+</div>
+
+<a asp-controller="Products" asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">
+    Редактировать
+</a>
+<a asp-controller="Products" asp-action="Index" class="btn btn-secondary">
+    Назад к списку
+</a>
